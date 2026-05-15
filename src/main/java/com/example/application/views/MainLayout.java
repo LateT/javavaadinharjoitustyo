@@ -12,7 +12,6 @@ import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.AfterNavigationEvent;
 import com.vaadin.flow.router.AfterNavigationObserver;
-import com.vaadin.flow.router.Layout;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.flow.server.menu.MenuConfiguration;
 import com.vaadin.flow.server.menu.MenuEntry;
@@ -22,7 +21,6 @@ import java.util.List;
 /**
  * The main view is a top-level placeholder for other views.
  */
-@Layout
 @AnonymousAllowed
 public class MainLayout extends AppLayout implements AfterNavigationObserver {
 
@@ -71,6 +69,10 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
 
     private Footer createFooter() {
         Footer layout = new Footer();
+
+        Span copyright = new Span("© 2025 vaadinHarjoitustyoVaadin");
+        copyright.addClassNames(LumoUtility.FontSize.XSMALL, LumoUtility.TextColor.SECONDARY);
+        layout.add(copyright);
 
         return layout;
     }

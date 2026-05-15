@@ -20,6 +20,7 @@ import com.vaadin.flow.component.orderedlayout.FlexLayout;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
+import com.example.application.views.MainLayout;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
@@ -36,7 +37,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
 @PageTitle("Grid with Filters")
-@Route("grid-with-filters")
+@Route(value = "grid-with-filters", layout = MainLayout.class)
 @Menu(order = 1, icon = LineAwesomeIconUrl.FILTER_SOLID)
 @Uses(Icon.class)
 public class GridwithFiltersView extends Div {

@@ -1,0 +1,71 @@
+
+
+
+.book-search-view {
+    background: linear-gradient(160deg, #eff6ff 0%, #f8fafc 60%);
+    min-height: 100%;
+}
+
+
+.book-search-view vaadin-text-field::part(input-field),
+.book-search-view vaadin-date-picker::part(input-field) {
+    border-color: #bfdbfe;
+    background-color: #ffffff;
+}
+
+.book-search-view vaadin-text-field:focus-within::part(input-field),
+.book-search-view vaadin-date-picker:focus-within::part(input-field) {
+    border-color: #2563eb;
+    background-color: #ffffff;
+}
+
+
+.book-search-view vaadin-grid {
+    border-radius: var(--lumo-border-radius-l);
+    box-shadow: 0 4px 24px rgba(37, 99, 235, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    background: #ffffff;
+}
+
+
+.book-search-view vaadin-grid::part(header-cell) {
+    background-color: #eff6ff;
+    color: #1e40af;
+    font-weight: 600;
+    font-size: var(--lumo-font-size-s);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border-bottom: 2px solid #bfdbfe;
+}
+
+
+.book-search-view vaadin-grid::part(row):hover {
+    background-color: #eff6ff;
+    transition: background-color 0.12s ease;
+}
+
+
+.book-search-view .or-search-field::part(input-field) {
+    border-color: #a5b4fc;
+    background-color: #fafafe;
+}
+
+.book-search-view .or-search-field::part(label) {
+    color: #4338ca;
+    font-weight: 600;
+}
+
+
+.book-search-view .search-button {
+    min-width: 120px;
+}
+
+
+.book-search-view .search-panel {
+    background: #ffffff;
+    border: 1px solid #e0e9ff;
+    border-radius: var(--lumo-border-radius-l);
+    padding: var(--lumo-space-l);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+}

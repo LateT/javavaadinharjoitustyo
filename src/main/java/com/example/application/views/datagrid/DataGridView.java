@@ -18,6 +18,7 @@ import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.renderer.LocalDateRenderer;
 import com.vaadin.flow.data.renderer.NumberRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.example.application.views.MainLayout;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
@@ -30,7 +31,7 @@ import java.util.Locale;
 import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
 @PageTitle("Data Grid")
-@Route("data-grid")
+@Route(value = "data-grid", layout = MainLayout.class)
 @Menu(order = 3, icon = LineAwesomeIconUrl.TH_SOLID)
 public class DataGridView extends Div {
 

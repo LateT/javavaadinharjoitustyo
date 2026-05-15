@@ -30,6 +30,7 @@ import com.vaadin.flow.data.converter.StringToIntegerConverter;
 import com.vaadin.flow.data.renderer.LitRenderer;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
+import com.example.application.views.MainLayout;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
@@ -45,7 +46,7 @@ import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
 @PageTitle("Master-Detail")
-@Route("master-detail/:sampleBookID?/:action?(edit)")
+@Route(value = "master-detail/:sampleBookID?/:action?(edit)", layout = MainLayout.class)
 @Menu(order = 2, icon = LineAwesomeIconUrl.COLUMNS_SOLID)
 public class MasterDetailView extends Div implements BeforeEnterObserver {
 

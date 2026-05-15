@@ -26,6 +26,7 @@ import com.vaadin.flow.data.binder.BeanValidationBinder;
 import com.vaadin.flow.data.binder.ValidationException;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
+import com.example.application.views.MainLayout;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
@@ -36,7 +37,7 @@ import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
 @PageTitle("Persons")
-@Route("persons/:samplePersonID?/:action?(edit)")
+@Route(value = "persons/:samplePersonID?/:action?(edit)", layout = MainLayout.class)
 @Menu(order = 3, icon = LineAwesomeIconUrl.USER_SOLID)
 public class PersonMasterDetailView extends Div implements BeforeEnterObserver {
 

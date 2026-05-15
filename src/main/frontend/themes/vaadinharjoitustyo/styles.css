@@ -2,3 +2,97 @@
 @import url('./views/gridwith-filters-view.css');
 @import url('./views/master-detail-view.css');
 @import url('./views/data-grid-view.css');
+@import url('./book-search-view.css');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+html {
+
+    --lumo-font-family: 'DM Sans', sans-serif;
+
+
+    --lumo-primary-color:         #2563eb;
+    --lumo-primary-text-color:    #2563eb;
+    --lumo-primary-color-50pct:   rgba(37, 99, 235, 0.5);
+    --lumo-primary-color-10pct:   rgba(37, 99, 235, 0.1);
+
+    --lumo-error-color:           #dc2626;
+    --lumo-error-color-50pct:     rgba(220, 38, 38, 0.5);
+    --lumo-error-color-10pct:     rgba(220, 38, 38, 0.1);
+
+    --lumo-success-color:         #16a34a;
+    --lumo-success-color-50pct:   rgba(22, 163, 74, 0.5);
+    --lumo-success-color-10pct:   rgba(22, 163, 74, 0.1);
+
+    --lumo-base-color:            #f8fafc;
+    --lumo-body-text-color:       #1e293b;
+    --lumo-secondary-text-color:  #64748b;
+    --lumo-disabled-text-color:   #94a3b8;
+
+    --lumo-shade-5pct:            rgba(15, 23, 42, 0.05);
+    --lumo-shade-10pct:           rgba(15, 23, 42, 0.10);
+    --lumo-shade-20pct:           rgba(15, 23, 42, 0.20);
+    --lumo-shade-50pct:           rgba(15, 23, 42, 0.50);
+
+
+    --lumo-border-radius-s:  6px;
+    --lumo-border-radius-m:  10px;
+    --lumo-border-radius-l:  16px;
+
+
+    --lumo-font-size-xs:   0.75rem;
+    --lumo-font-size-s:    0.8125rem;
+    --lumo-font-size-m:    0.875rem;
+    --lumo-font-size-l:    1rem;
+    --lumo-font-size-xl:   1.125rem;
+    --lumo-font-size-xxl:  1.375rem;
+    --lumo-font-size-xxxl: 1.75rem;
+}
+
+
+vaadin-button::part(button) {
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+vaadin-button:not([disabled])::part(button):hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.10);
+    transform: translateY(-1px);
+}
+
+vaadin-button:not([disabled])::part(button):active {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
+    transform: translateY(0);
+}
+
+
+vaadin-text-field::part(input-field),
+vaadin-date-picker::part(input-field) {
+    background-color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: var(--lumo-border-radius-m);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+vaadin-text-field:focus-within::part(input-field),
+vaadin-date-picker:focus-within::part(input-field) {
+    border-color: var(--lumo-primary-color);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04),
+    0 0 0 3px var(--lumo-primary-color-10pct);
+}
+
+
+vaadin-text-field::part(label),
+vaadin-date-picker::part(label) {
+    font-weight: 500;
+    color: var(--lumo-body-text-color);
+    font-size: var(--lumo-font-size-s);
+}
+
+
+.isbn-field::part(value) {
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+}
