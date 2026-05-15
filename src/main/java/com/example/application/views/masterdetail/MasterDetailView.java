@@ -1,10 +1,15 @@
 package com.example.application.views.masterdetail;
 
 import com.example.application.data.SampleBook;
+import com.example.application.data.SamplePerson;
 import com.example.application.services.SampleBookService;
+import com.example.application.services.SamplePersonService;
+import com.vaadin.copilot.shaded.javassist.tools.rmi.Sample;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.combobox.MultiSelectComboBox;
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.grid.Grid;
@@ -34,6 +39,8 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.util.Base64;
 import java.util.Optional;
+import java.util.Set;
+
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
@@ -54,9 +61,12 @@ public class MasterDetailView extends Div implements BeforeEnterObserver {
     private DatePicker publicationDate;
     private TextField pages;
     private TextField isbn;
+    private MultiSelectComboBox<SamplePerson> samplePersons;
+    private final SamplePersonService samplePersonService;
 
     private final Button cancel = new Button("Cancel");
     private final Button save = new Button("Save");
+    private final Button delete = new Button("Delete");
 
     private final BeanValidationBinder<SampleBook> binder;
 
@@ -64,7 +74,8 @@ public class MasterDetailView extends Div implements BeforeEnterObserver {
 
     private final SampleBookService sampleBookService;
 
-    public MasterDetailView(SampleBookService sampleBookService) {
+    public MasterDetailView(SamplePersonService samplePersonService, SampleBookService sampleBookService) {
+        this.samplePersonService = samplePersonService;
         this.sampleBookService = sampleBookService;
         addClassNames("master-detail-view");
 
@@ -105,6 +116,9 @@ public class MasterDetailView extends Div implements BeforeEnterObserver {
             }
         });
 
+        samplePersons.setItems(this.samplePersonService.getAll());
+        samplePersons.setItemLabelGenerator(SamplePerson::getFullName);
+
         // Configure Form
         binder = new BeanValidationBinder<>(SampleBook.class);
 
@@ -126,7 +140,15 @@ public class MasterDetailView extends Div implements BeforeEnterObserver {
                     this.sampleBook = new SampleBook();
                 }
                 binder.writeBean(this.sampleBook);
-                sampleBookService.save(this.sampleBook);
+                SampleBook savedBook = sampleBookService.save(this.sampleBook);
+
+                Set<SamplePerson> selectedPersons = savedBook.getSamplePersons();
+                if (selectedPersons != null) {
+                    for (SamplePerson person : selectedPersons) {
+                        samplePersonService.addBookToPerson(person.getId(), savedBook);
+                    }
+                }
+
                 clearForm();
                 refreshGrid();
                 Notification.show("Data updated");
@@ -138,6 +160,25 @@ public class MasterDetailView extends Div implements BeforeEnterObserver {
                 n.addThemeVariants(NotificationVariant.LUMO_ERROR);
             } catch (ValidationException validationException) {
                 Notification.show("Failed to update the data. Check again that all values are valid");
+            }
+        });
+
+        delete.addClickListener(e -> {
+            if (this.sampleBook != null && this.sampleBook.getId() != null) {
+                ConfirmDialog dialog = new ConfirmDialog();
+                dialog.setHeader("Delete book");
+                dialog.setText("Are you sure you want to delete \"" + this.sampleBook.getName() + "\"? This action cannot be undone.");
+                dialog.setCancelable(true);
+                dialog.setConfirmText("Delete");
+                dialog.setConfirmButtonTheme("error primary");
+                dialog.addConfirmListener(confirmEvent -> {
+                    sampleBookService.delete(this.sampleBook.getId());
+                    clearForm();
+                    refreshGrid();
+                    Notification.show("Book deleted");
+                    UI.getCurrent().navigate(MasterDetailView.class);
+                });
+                dialog.open();
             }
         });
     }
@@ -152,8 +193,6 @@ public class MasterDetailView extends Div implements BeforeEnterObserver {
             } else {
                 Notification.show(String.format("The requested sampleBook was not found, ID = %s", sampleBookId.get()),
                         3000, Notification.Position.BOTTOM_START);
-                // when a row is selected but the data is no longer available,
-                // refresh grid
                 refreshGrid();
                 event.forwardTo(MasterDetailView.class);
             }
@@ -180,7 +219,8 @@ public class MasterDetailView extends Div implements BeforeEnterObserver {
         publicationDate = new DatePicker("Publication Date");
         pages = new TextField("Pages");
         isbn = new TextField("Isbn");
-        formLayout.add(imageLabel, image, name, author, publicationDate, pages, isbn);
+        samplePersons = new MultiSelectComboBox<>("Sample Persons");
+        formLayout.add(imageLabel, image, name, author, publicationDate, pages, isbn, samplePersons);
 
         editorDiv.add(formLayout);
         createButtonLayout(editorLayoutDiv);
@@ -193,7 +233,9 @@ public class MasterDetailView extends Div implements BeforeEnterObserver {
         buttonLayout.setClassName("button-layout");
         cancel.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        buttonLayout.add(save, cancel);
+        delete.addThemeVariants(ButtonVariant.LUMO_ERROR);
+        delete.setVisible(false);
+        buttonLayout.add(save, cancel, delete);
         editorLayoutDiv.add(buttonLayout);
     }
 
@@ -237,12 +279,12 @@ public class MasterDetailView extends Div implements BeforeEnterObserver {
         this.sampleBook = value;
         binder.readBean(this.sampleBook);
         this.imagePreview.setVisible(value != null);
+        this.delete.setVisible(value != null && value.getId() != null);
         if (value == null || value.getImage() == null) {
             this.image.clearFileList();
             this.imagePreview.setSrc("");
         } else {
             this.imagePreview.setSrc("data:image;base64," + Base64.getEncoder().encodeToString(value.getImage()));
         }
-
     }
 }

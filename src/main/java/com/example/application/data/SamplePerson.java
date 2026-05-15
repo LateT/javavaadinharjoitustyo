@@ -1,8 +1,10 @@
 package com.example.application.data;
 
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Set;
 
 @Entity
 public class SamplePerson extends AbstractEntity {
@@ -16,6 +18,20 @@ public class SamplePerson extends AbstractEntity {
     private String occupation;
     private String role;
     private boolean important;
+
+    @ManyToMany
+    @JoinTable(name = "samplebook_sampleperson",
+            joinColumns = @JoinColumn(name = "samplePerson_id", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "sampleBook_id", referencedColumnName = "id"))
+    private Set<SampleBook> sampleBooks;
+
+    public Set<SampleBook> getSampleBooks() {
+        return sampleBooks;
+    }
+
+    public void setSampleBooks(Set<SampleBook> sampleBook) {
+        this.sampleBooks = sampleBook;
+    }
 
     public String getFirstName() {
         return firstName;
@@ -66,4 +82,7 @@ public class SamplePerson extends AbstractEntity {
         this.important = important;
     }
 
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
 }

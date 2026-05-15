@@ -1,9 +1,10 @@
 package com.example.application.data;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Lob;
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Set;
 
 @Entity
 public class SampleBook extends AbstractEntity {
@@ -16,6 +17,18 @@ public class SampleBook extends AbstractEntity {
     private LocalDate publicationDate;
     private Integer pages;
     private String isbn;
+
+    @ManyToMany(mappedBy = "sampleBooks", fetch = FetchType.EAGER)
+    private Set<SamplePerson> samplePersons;
+
+
+    public Set<SamplePerson> getSamplePersons() {
+        return samplePersons;
+    }
+
+    public void setSamplePersons(Set<SamplePerson> samplePersons) {
+        this.samplePersons = samplePersons;
+    }
 
     public byte[] getImage() {
         return image;
