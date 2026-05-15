@@ -19,7 +19,7 @@ public class SamplePerson extends AbstractEntity {
     private String role;
     private boolean important;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "samplebook_sampleperson",
             joinColumns = @JoinColumn(name = "samplePerson_id", referencedColumnName = "id"),
             inverseJoinColumns = @JoinColumn(name = "sampleBook_id", referencedColumnName = "id"))
