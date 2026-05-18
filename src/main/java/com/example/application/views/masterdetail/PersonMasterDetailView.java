@@ -33,12 +33,15 @@ import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.data.VaadinSpringDataHelpers;
 import java.util.HashSet;
 import java.util.Optional;
+
+import jakarta.annotation.security.RolesAllowed;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
 @PageTitle("Persons")
 @Route(value = "persons/:samplePersonID?/:action?(edit)", layout = MainLayout.class)
 @Menu(order = 3, icon = LineAwesomeIconUrl.USER_SOLID)
+@RolesAllowed({"USER","SUPER"})
 public class PersonMasterDetailView extends Div implements BeforeEnterObserver {
 
     private final String SAMPLEPERSON_ID = "samplePersonID";

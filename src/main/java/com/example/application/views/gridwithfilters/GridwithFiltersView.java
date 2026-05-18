@@ -26,6 +26,7 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.data.VaadinSpringDataHelpers;
 import com.vaadin.flow.theme.lumo.LumoUtility;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Expression;
@@ -40,6 +41,7 @@ import org.vaadin.lineawesome.LineAwesomeIconUrl;
 @Route(value = "grid-with-filters", layout = MainLayout.class)
 @Menu(order = 1, icon = LineAwesomeIconUrl.FILTER_SOLID)
 @Uses(Icon.class)
+@RolesAllowed("ADMIN")
 public class GridwithFiltersView extends Div {
 
     private Grid<SamplePerson> grid;

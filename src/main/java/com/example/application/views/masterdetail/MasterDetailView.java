@@ -42,12 +42,14 @@ import java.util.Base64;
 import java.util.Optional;
 import java.util.Set;
 
+import jakarta.annotation.security.PermitAll;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.vaadin.lineawesome.LineAwesomeIconUrl;
 
 @PageTitle("Master-Detail")
 @Route(value = "master-detail/:sampleBookID?/:action?(edit)", layout = MainLayout.class)
 @Menu(order = 2, icon = LineAwesomeIconUrl.COLUMNS_SOLID)
+@PermitAll
 public class MasterDetailView extends Div implements BeforeEnterObserver {
 
     private final String SAMPLEBOOK_ID = "sampleBookID";

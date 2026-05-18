@@ -23,6 +23,7 @@ import com.example.application.views.MainLayout;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.flow.spring.data.VaadinSpringDataHelpers;
 import org.springframework.data.jpa.domain.Specification;
 import org.vaadin.lineawesome.LineAwesomeIconUrl;
@@ -34,6 +35,7 @@ import java.util.stream.Collectors;
 @PageTitle("Edistynyt kirjahaku")
 @Route(value = "book-search", layout = MainLayout.class)
 @Menu(order = 3, icon = LineAwesomeIconUrl.SEARCH_SOLID)
+@AnonymousAllowed
 public class BookSearchView extends VerticalLayout {
 
     private final SampleBookService sampleBookService;
@@ -43,7 +45,7 @@ public class BookSearchView extends VerticalLayout {
     private final TextField isbnField         = new TextField("ISBN");
     private final DatePicker dateFromPicker   = new DatePicker("Julkaistu aikaisintaan");
     private final DatePicker dateToPicker     = new DatePicker("Julkaistu viimeistään");
-    private final TextField nameOrAuthorField = new TextField("Nimi TAI kirjailija (OR-haku)");
+    private final TextField nameOrAuthorField = new TextField("Nimi TAI kirjailija");
 
     private final Grid<SampleBook> grid = new Grid<>(SampleBook.class, false);
 
@@ -85,14 +87,14 @@ public class BookSearchView extends VerticalLayout {
         form.getStyle()
                 .set("margin-bottom", "var(--lumo-space-m)");
 
-        nameField.setPlaceholder("esim. Taru...");
+
         nameField.setClearButtonVisible(true);
 
-        authorField.setPlaceholder("esim. Tolkien");
+
         authorField.setClearButtonVisible(true);
 
 
-        isbnField.setPlaceholder("esim. 978-3");
+
         isbnField.setClearButtonVisible(true);
         isbnField.addClassName("isbn-field");
 
@@ -107,11 +109,11 @@ public class BookSearchView extends VerticalLayout {
         dateToPicker.setClearButtonVisible(true);
 
 
-        nameOrAuthorField.setPlaceholder("esim. Rowling");
+
         nameOrAuthorField.setClearButtonVisible(true);
         nameOrAuthorField.addClassName("or-search-field");
 
-        Span orHint = new Span("Hakee nimestä TAI kirjailijasta (OR-ehto)");
+        Span orHint = new Span("Hakee nimestä TAI kirjailijasta");
 
 
         orHint.getStyle()
